@@ -1,0 +1,54 @@
+pan: ltl formula S4
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (S4)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	- (not selected)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 168 byte, depth reached 233, errors: 0
+   119112 states, stored
+   507583 states, matched
+   626695 transitions (= stored+matched)
+   899136 atomic steps
+hash conflicts:      1581 (resolved)
+
+Stats on memory usage (in Megabytes):
+   21.356	equivalent memory usage for states (stored*(State-vector + overhead))
+   15.712	actual memory usage for states (compression: 73.57%)
+         	state-vector as stored = 118 byte + 20 byte overhead
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  197.031	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v2.pml:115, state 119, "-end-"
+	(1 of 119 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim S4
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.299 seconds
+pan: rate 398367.89 states/second
+warning: never claim + accept labels requires -a flag to fully verify

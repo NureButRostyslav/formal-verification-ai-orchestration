@@ -1,0 +1,96 @@
+pan: ltl formula C1
+pan:1: assertion violated  !( !(( !((phase==3))||(side_effects==1)))) (at depth 168)
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 169
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 168
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 167
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 166
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 158
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 157
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 156
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 147
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 147
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 146
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 145
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 145
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 144
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 143
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 143
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 142
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 141
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 129
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 128
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 127
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 127
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (C1)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	- (not selected)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 160 byte, depth reached 168, errors: 21
+    79620 states, stored
+   328582 states, matched
+   408202 transitions (= stored+matched)
+   627731 atomic steps
+hash conflicts:       379 (resolved)
+
+Stats on memory usage (in Megabytes):
+   13.668	equivalent memory usage for states (stored*(State-vector + overhead))
+   63.333	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.007	memory used for DFS stack (-m127)
+  191.269	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v1.pml:96, state 95, "-end-"
+	(1 of 95 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim C1
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.236 seconds
+pan: rate 337372.88 states/second
+warning: never claim + accept labels requires -a flag to fully verify

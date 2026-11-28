@@ -1,0 +1,84 @@
+pan:1: invalid end state (at depth 88)
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 89
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 83
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 71
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 144 byte, depth reached 163, errors: 3
+    14491 states, stored
+    39238 states, matched
+    53729 transitions (= stored+matched)
+    79036 atomic steps
+hash conflicts:         7 (resolved)
+
+Stats on memory usage (in Megabytes):
+    2.266	equivalent memory usage for states (stored*(State-vector + overhead))
+   55.133	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.004	memory used for DFS stack (-m71)
+  183.066	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v1.pml:96, state 95, "-end-"
+	(1 of 95 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim S4
+	_spin_nvr.tmp:3, state 6, "(!((side_effects<=1)))"
+	_spin_nvr.tmp:3, state 6, "(1)"
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim C1
+	_spin_nvr.tmp:12, state 6, "(!((!((phase==3))||(side_effects==1))))"
+	_spin_nvr.tmp:12, state 6, "(1)"
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim L1
+	_spin_nvr.tmp:22, state 3, "(!(((phase==3)||(phase==4))))"
+	_spin_nvr.tmp:24, state 6, "-end-"
+	(2 of 6 states)
+unreached in claim R1
+	_spin_nvr.tmp:28, state 6, "(!((phase!=3)))"
+	_spin_nvr.tmp:28, state 6, "(1)"
+	_spin_nvr.tmp:33, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim R2
+	_spin_nvr.tmp:37, state 6, "(!((phase!=4)))"
+	_spin_nvr.tmp:37, state 6, "(1)"
+	_spin_nvr.tmp:42, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim X1
+	_spin_nvr.tmp:46, state 6, "(!((!((phase==4))||(side_effects==0))))"
+	_spin_nvr.tmp:46, state 6, "(1)"
+	_spin_nvr.tmp:51, state 10, "-end-"
+	(2 of 10 states)
+
+pan: elapsed time 0.045 seconds
+pan: rate 322022.22 states/second

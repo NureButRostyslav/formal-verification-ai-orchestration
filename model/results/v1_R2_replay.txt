@@ -1,0 +1,145 @@
+ltl S4: [] ((side_effects<=1))
+ltl C1: [] ((! ((phase==3))) || ((side_effects==1)))
+ltl L1: <> (((phase==3)) || ((phase==4)))
+ltl R1: [] ((phase!=3))
+ltl R2: [] ((phase!=4))
+ltl X1: [] ((! ((phase==4))) || ((side_effects==0)))
+starting claim 11
+Never claim moves to line 38	[(1)]
+Starting Orchestrator with pid 2
+  2:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 1)	[(run Orchestrator())]
+Starting Planner with pid 3
+  3:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 2)	[(run Planner())]
+Starting Validator with pid 4
+  4:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 3)	[(run Validator())]
+Starting Tool with pid 5
+  5:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 4)	[(run Tool())]
+Starting Clock with pid 6
+  6:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 5)	[(run Clock())]
+  7:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 6)	[i = 0]
+		:init:(0):i = 0
+  8:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 7)	[((i<=(2-1)))]
+Starting Researcher with pid 7
+  9:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 8)	[(run Researcher(i))]
+ 10:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 9)	[i = (i+1)]
+		:init:(0):i = 1
+ 11:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 7)	[((i<=(2-1)))]
+Starting Researcher with pid 8
+ 12:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 8)	[(run Researcher(i))]
+ 13:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 9)	[i = (i+1)]
+		:init:(0):i = 2
+ 14:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 10)	[else]
+ 15:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 11)	[goto :b8]
+ 16:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 14)	[break]
+ 18:	proc  1 (Orchestrator:1) orchestrator_v1.pml:48 (state 1)	[plan_q!PLAN_REQ]
+		queue 1 (plan_q): [PLAN_REQ]
+ 20:	proc  2 (Planner:1) common.pml:102 (state 1)	[plan_q?PLAN_REQ]
+		queue 1 (plan_q): 
+ 21:	proc  2 (Planner:1) common.pml:105 (state 3)	[inbox!PLAN_BAD,0,0]
+		queue 2 (inbox): [PLAN_BAD,0,0]
+		queue 1 (plan_q): 
+ 22:	proc  2 (Planner:1) common.pml:106 (state 5)	[.(goto)]
+		queue 2 (inbox): [PLAN_BAD,0,0]
+		queue 1 (plan_q): 
+ 24:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [PLAN_BAD,0,0]
+		queue 1 (plan_q): 
+ 26:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = PLAN_BAD
+ 27:	proc  1 (Orchestrator:1) orchestrator_v1.pml:58 (state 22)	[((ev==PLAN_BAD))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 28:	proc  1 (Orchestrator:1) orchestrator_v1.pml:60 (state 23)	[((plan_retries<1))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 28:	proc  1 (Orchestrator:1) orchestrator_v1.pml:60 (state 24)	[plan_retries = (plan_retries+1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		Orchestrator(1):plan_retries = 1
+ 29:	proc  1 (Orchestrator:1) orchestrator_v1.pml:60 (state 25)	[plan_q!PLAN_REQ]
+		queue 2 (inbox): 
+		queue 1 (plan_q): [PLAN_REQ]
+ 30:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 29)	[.(goto)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): [PLAN_REQ]
+ 32:	proc  2 (Planner:1) common.pml:102 (state 1)	[plan_q?PLAN_REQ]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 33:	proc  2 (Planner:1) common.pml:105 (state 3)	[inbox!PLAN_BAD,0,0]
+		queue 2 (inbox): [PLAN_BAD,0,0]
+		queue 1 (plan_q): 
+ 34:	proc  2 (Planner:1) common.pml:106 (state 5)	[.(goto)]
+		queue 2 (inbox): [PLAN_BAD,0,0]
+		queue 1 (plan_q): 
+ 36:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [PLAN_BAD,0,0]
+		queue 1 (plan_q): 
+ 38:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = PLAN_BAD
+ 39:	proc  1 (Orchestrator:1) orchestrator_v1.pml:58 (state 22)	[((ev==PLAN_BAD))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 40:	proc  1 (Orchestrator:1) orchestrator_v1.pml:61 (state 26)	[else]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 41:	proc  1 (Orchestrator:1) orchestrator_v1.pml:61 (state 27)	[phase = 4]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		phase = 4
+spin: _spin_nvr.tmp:37, Error: assertion violated
+spin: text of failed assertion: assert(!(!((phase!=4))))
+Never claim moves to line 37	[assert(!(!((phase!=4))))]
+spin: trail ends after 42 steps
+#processes: 8
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		phase = 4
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+		tatt[0] = 0
+		tatt[1] = 0
+		tatt[2] = 0
+		cur_att[0] = 0
+		cur_att[1] = 0
+		in_hand[0] = 0
+		in_hand[1] = 0
+		acc_att[0] = 0
+		acc_att[1] = 0
+		side_effects = 0
+ 42:	proc  7 (Researcher:1) common.pml:116 (state 9) <valid end state>
+		Researcher(7):a = 0
+		Researcher(7):id = 1
+ 42:	proc  6 (Researcher:1) common.pml:116 (state 9) <valid end state>
+		Researcher(6):a = 0
+		Researcher(6):id = 0
+ 42:	proc  5 (Clock:1) common.pml:168 (state 13) <valid end state>
+ 42:	proc  4 (Tool:1) common.pml:146 (state 21) <valid end state>
+		Tool(4):last_key = 0
+		Tool(4):key = 0
+ 42:	proc  3 (Validator:1) common.pml:131 (state 8) <valid end state>
+		Validator(3):a = 0
+		Validator(3):s = 0
+ 42:	proc  2 (Planner:1) common.pml:101 (state 7) <valid end state>
+ 42:	proc  1 (Orchestrator:1) orchestrator_v1.pml:49 (state 88)
+		Orchestrator(1):plan_retries = 1
+		Orchestrator(1):pub_retries = 0
+		Orchestrator(1):retries[0] = 0
+		Orchestrator(1):retries[1] = 0
+		Orchestrator(1):accepted = 0
+		Orchestrator(1):i = 0
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = PLAN_BAD
+ 42:	proc  0 (:init::1) orchestrator_v1.pml:104 (state 16) <valid end state>
+		:init:(0):i = 2
+ 42:	proc  - (R2:1) _spin_nvr.tmp:36 (state 6)
+8 processes created

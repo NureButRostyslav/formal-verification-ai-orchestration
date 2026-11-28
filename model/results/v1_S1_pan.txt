@@ -1,0 +1,123 @@
+pan:1: assertion violated  !(in_hand[s]) (at depth 65)
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 66
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 65
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 58
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 58
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 57
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 56
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 56
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 55
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 55
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 55
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 54
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 53
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 53
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 144 byte, depth reached 65, errors: 13
+      633 states, stored
+     1198 states, matched
+     1831 transitions (= stored+matched)
+     2437 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.099	equivalent memory usage for states (stored*(State-vector + overhead))
+   53.669	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.003	memory used for DFS stack (-m53)
+  181.601	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:152, state 6, "side_effects = (side_effects+1)"
+	common.pml:151, state 8, "(((key!=0)&&(key==last_key)))"
+	common.pml:151, state 8, "else"
+	common.pml:155, state 11, "inbox!ACK,2,key"
+	common.pml:156, state 13, "(1)"
+	common.pml:155, state 14, "(1)"
+	common.pml:155, state 14, "(1)"
+	common.pml:158, state 17, "(1)"
+	common.pml:149, state 18, "(1)"
+	common.pml:149, state 18, "(1)"
+	common.pml:161, state 24, "-end-"
+	(8 of 24 states)
+unreached in proctype Clock
+	common.pml:169, state 3, "inbox!TIMEOUT,2,tatt[2]"
+	common.pml:178, state 16, "-end-"
+	(2 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v1.pml:38, state 40, "tool_q!PUBLISH,0"
+	orchestrator_v1.pml:39, state 41, "armed[2] = 1"
+	orchestrator_v1.pml:38, state 74, "tool_q!PUBLISH,0"
+	orchestrator_v1.pml:39, state 75, "armed[2] = 1"
+	orchestrator_v1.pml:85, state 79, "phase = 4"
+	orchestrator_v1.pml:84, state 80, "((pub_retries<1))"
+	orchestrator_v1.pml:84, state 80, "else"
+	orchestrator_v1.pml:88, state 84, "phase = 3"
+	orchestrator_v1.pml:96, state 95, "-end-"
+	(8 of 95 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim S4
+	_spin_nvr.tmp:3, state 6, "(!((side_effects<=1)))"
+	_spin_nvr.tmp:3, state 6, "(1)"
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim C1
+	_spin_nvr.tmp:12, state 6, "(!((!((phase==3))||(side_effects==1))))"
+	_spin_nvr.tmp:12, state 6, "(1)"
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim L1
+	_spin_nvr.tmp:22, state 3, "(!(((phase==3)||(phase==4))))"
+	_spin_nvr.tmp:24, state 6, "-end-"
+	(2 of 6 states)
+unreached in claim R1
+	_spin_nvr.tmp:28, state 6, "(!((phase!=3)))"
+	_spin_nvr.tmp:28, state 6, "(1)"
+	_spin_nvr.tmp:33, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim R2
+	_spin_nvr.tmp:37, state 6, "(!((phase!=4)))"
+	_spin_nvr.tmp:37, state 6, "(1)"
+	_spin_nvr.tmp:42, state 10, "-end-"
+	(2 of 10 states)
+unreached in claim X1
+	_spin_nvr.tmp:46, state 6, "(!((!((phase==4))||(side_effects==0))))"
+	_spin_nvr.tmp:46, state 6, "(1)"
+	_spin_nvr.tmp:51, state 10, "-end-"
+	(2 of 10 states)
+
+pan: elapsed time 0.024 seconds
+pan: rate     26375 states/second

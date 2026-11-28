@@ -1,0 +1,106 @@
+pan: ltl formula S4
+pan:1: assertion violated  !( !((side_effects<=1))) (at depth 163)
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 164
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 163
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 162
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 161
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 160
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 153
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 152
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 151
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 150
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 143
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 143
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 142
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 141
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 140
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 139
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 139
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 138
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 138
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 137
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 136
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 135
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 124
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 123
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 122
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 121
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 121
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (S4)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	- (not selected)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 160 byte, depth reached 163, errors: 26
+    68248 states, stored
+   253950 states, matched
+   322198 transitions (= stored+matched)
+   480850 atomic steps
+hash conflicts:       334 (resolved)
+
+Stats on memory usage (in Megabytes):
+   11.716	equivalent memory usage for states (stored*(State-vector + overhead))
+   61.966	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.007	memory used for DFS stack (-m121)
+  189.902	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v1.pml:96, state 95, "-end-"
+	(1 of 95 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim S4
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.19 seconds
+pan: rate    359200 states/second
+warning: never claim + accept labels requires -a flag to fully verify

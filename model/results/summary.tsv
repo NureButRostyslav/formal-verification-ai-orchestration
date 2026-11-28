@@ -1,0 +1,23 @@
+version	property	errors	verdict_line	states	transitions	depth	time_s	spin_defs	pan_args
+v1	S1	13	pan:1: assertion violated  !(in_hand[s]) (at depth 65)	633	1831	65	0.024	-DCHECK_S1 -DNOGHOST	-E -i
+v1	S2	44	pan:1: assertion violated (a==cur_att[s]) (at depth 103)	909699	2507563	4490	1.03	-DCHECK_S2	-E -i
+v1	S3	26	pan:1: assertion violated ((((cur_att[0]>0)&&(acc_att[0]==cur_att[0]))&&(cur_att[1]>0))&&(acc_att[1]==cur_att[1])) (at depth 89)	41761	125078	131	0.166	-DCHECK_S3	-E -i
+v1	S5	3	pan:1: invalid end state (at depth 88)	14491	53729	163	0.045	-DNOGHOST	-i
+v1	S4	26	pan:1: assertion violated  !( !((side_effects<=1))) (at depth 163)	68248	322198	163	0.19	-DNOGHOST	-E -i -N S4
+v1	C1	21	pan:1: assertion violated  !( !(( !((phase==3))||(side_effects==1)))) (at depth 168)	79620	408202	168	0.236	-DNOGHOST	-E -i -N C1
+v1	L1	1	pan:1: acceptance cycle (at depth 213)	1819	65431	278	0.035	-DNOGHOST	-a -f -E -N L1
+v1	LV	1	pan:1: non-progress cycle (at depth 213)	2979	133927	277	0.059	-DNOGHOST	-l -f -E -A
+v1	R1	22	pan:1: assertion violated  !( !((phase!=3))) (at depth 168)	38021	151034	168	0.104	-DNOGHOST	-E -i -N R1
+v1	R2	39	pan:1: assertion violated  !( !((phase!=4))) (at depth 123)	1915	5275	123	0.088	-DNOGHOST	-E -i -N R2
+v1	X1	22	pan:1: assertion violated  !( !(( !((phase==4))||(side_effects==0)))) (at depth 170)	73245	340756	178	0.225	-DNOGHOST	-E -i -N X1
+v2	S1	0	-	119272	469038	171	0.177	-DCHECK_S1 	-E -i
+v2	S2	0	-	119112	468710	167	0.209	-DCHECK_S2	-E -i
+v2	S3	0	-	119464	469226	169	0.203	-DCHECK_S3	-E -i
+v2	S5	0	-	119112	468710	171	0.22		-i
+v2	S4	0	-	119112	626695	233	0.299		-E -i -N S4
+v2	C1	0	-	119112	626695	233	0.277		-E -i -N C1
+v2	L1	0	-	96003	4178661	227	1.45		-a -f -E -N L1
+v2	LV	0	-	238223	6266901	233	2.04		-l -f -E -A
+v2	R1	9	pan:1: assertion violated  !( !((phase!=3))) (at depth 129)	37705	144250	129	0.086		-E -i -N R1
+v2	R2	62	pan:1: assertion violated  !( !((phase!=4))) (at depth 132)	2678	8201	138	0.115		-E -i -N R2
+v2	X1	12	pan:1: assertion violated  !( !(( !((phase==4))||(side_effects==0)))) (at depth 132)	73004	321231	138	0.173		-E -i -N X1

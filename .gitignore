@@ -1,0 +1,6 @@
+build/
+pan
+pan.*
+*.exe
+*.tmp
+_spin_nvr.tmp

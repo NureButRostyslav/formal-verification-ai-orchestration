@@ -1,0 +1,1377 @@
+ltl S4: [] ((side_effects<=1))
+ltl C1: [] ((! ((phase==3))) || ((side_effects==1)))
+ltl L1: <> (((phase==3)) || ((phase==4)))
+ltl R1: [] ((phase!=3))
+ltl R2: [] ((phase!=4))
+ltl X1: [] ((! ((phase==4))) || ((side_effects==0)))
+starting claim 13
+spin: couldn't find claim 13 (ignored)
+Starting Orchestrator with pid 2
+  2:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 1)	[(run Orchestrator())]
+Starting Planner with pid 3
+  3:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 2)	[(run Planner())]
+Starting Validator with pid 4
+  4:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 3)	[(run Validator())]
+Starting Tool with pid 5
+  5:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 4)	[(run Tool())]
+Starting Clock with pid 6
+  6:	proc  0 (:init::1) orchestrator_v1.pml:101 (state 5)	[(run Clock())]
+  7:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 6)	[i = 0]
+		:init:(0):i = 0
+  8:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 7)	[((i<=(2-1)))]
+Starting Researcher with pid 7
+  9:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 8)	[(run Researcher(i))]
+ 10:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 9)	[i = (i+1)]
+		:init:(0):i = 1
+ 11:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 7)	[((i<=(2-1)))]
+Starting Researcher with pid 8
+ 12:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 8)	[(run Researcher(i))]
+ 13:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 9)	[i = (i+1)]
+		:init:(0):i = 2
+ 14:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 10)	[else]
+ 15:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 11)	[goto :b8]
+ 16:	proc  0 (:init::1) orchestrator_v1.pml:102 (state 14)	[break]
+ 18:	proc  1 (Orchestrator:1) orchestrator_v1.pml:48 (state 1)	[plan_q!PLAN_REQ]
+		queue 1 (plan_q): [PLAN_REQ]
+ 20:	proc  2 (Planner:1) common.pml:102 (state 1)	[plan_q?PLAN_REQ]
+		queue 1 (plan_q): 
+ 21:	proc  2 (Planner:1) common.pml:104 (state 2)	[inbox!PLAN_OK,0,0]
+		queue 2 (inbox): [PLAN_OK,0,0]
+		queue 1 (plan_q): 
+ 22:	proc  2 (Planner:1) common.pml:106 (state 5)	[.(goto)]
+		queue 2 (inbox): [PLAN_OK,0,0]
+		queue 1 (plan_q): 
+ 24:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [PLAN_OK,0,0]
+		queue 1 (plan_q): 
+ 26:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = PLAN_OK
+ 27:	proc  1 (Orchestrator:1) orchestrator_v1.pml:55 (state 6)	[((ev==PLAN_OK))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 27:	proc  1 (Orchestrator:1) orchestrator_v1.pml:56 (state 7)	[phase = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		phase = 1
+ 27:	proc  1 (Orchestrator:1) orchestrator_v1.pml:57 (state 8)	[i = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		phase = 1
+		Orchestrator(1):i = 0
+ 28:	proc  1 (Orchestrator:1) orchestrator_v1.pml:57 (state 9)	[((i<=(2-1)))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 29:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 10)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 30:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 11)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+ 31:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 12)	[rq[i]!REQ,cur_att[i]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 32:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 13)	[armed[i] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+ 32:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 14)	[tatt[i] = cur_att[i]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+ 32:	proc  1 (Orchestrator:1) orchestrator_v1.pml:57 (state 16)	[i = (i+1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+		Orchestrator(1):i = 1
+ 33:	proc  1 (Orchestrator:1) orchestrator_v1.pml:57 (state 9)	[((i<=(2-1)))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 34:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 10)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 35:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 11)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 36:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 12)	[rq[i]!REQ,cur_att[i]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): [REQ,0]
+ 37:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 13)	[armed[i] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): [REQ,0]
+		armed[0] = 1
+		armed[1] = 1
+		armed[2] = 0
+ 37:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 14)	[tatt[i] = cur_att[i]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): [REQ,0]
+		armed[0] = 1
+		armed[1] = 1
+		armed[2] = 0
+ 37:	proc  1 (Orchestrator:1) orchestrator_v1.pml:57 (state 16)	[i = (i+1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): [REQ,0]
+		armed[0] = 1
+		armed[1] = 1
+		armed[2] = 0
+		Orchestrator(1):i = 2
+ 38:	proc  1 (Orchestrator:1) orchestrator_v1.pml:57 (state 17)	[else]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): [REQ,0]
+ 39:	proc  1 (Orchestrator:1) orchestrator_v1.pml:57 (state 21)	[break]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): [REQ,0]
+ 40:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): [REQ,0]
+ 42:	proc  7 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		Researcher(7):a = 0
+ 43:	proc  7 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 44:	proc  7 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [RESULT,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 45:	proc  7 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [RESULT,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 47:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): [RESULT,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+ 48:	proc  6 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): [RESULT,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 49:	proc  6 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [RESULT,1,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 50:	proc  6 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [RESULT,1,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 52:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,1,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 54:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 1
+		Orchestrator(1):ev = RESULT
+ 55:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 55:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+ 55:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+		in_hand[0] = 0
+		in_hand[1] = 1
+ 56:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 57:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 58:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 1
+ 60:	proc  5 (Clock:1) common.pml:170 (state 5)	[((armed[0]&&nfull(inbox)))]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 60:	proc  5 (Clock:1) common.pml:170 (state 6)	[armed[0] = 0]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+ 61:	proc  5 (Clock:1) common.pml:170 (state 7)	[inbox!TIMEOUT,0,tatt[0]]
+		queue 2 (inbox): [RESULT,0,0][TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 63:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [RESULT,0,0][TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 65:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,0,0][TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 67:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = RESULT
+ 68:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): [TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 68:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): [TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 68:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): [TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		in_hand[0] = 1
+		in_hand[1] = 1
+ 69:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): [TIMEOUT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 71:	proc  3 (Validator:1) common.pml:134 (state 2)	[inbox!V_OK,s,a]
+		queue 2 (inbox): [TIMEOUT,0,0][V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 72:	proc  3 (Validator:1) common.pml:134 (state 3)	[acc_att[s] = a]
+		queue 2 (inbox): [TIMEOUT,0,0][V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 74:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): [TIMEOUT,0,0][V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 75:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): [TIMEOUT,0,0][V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 0
+ 77:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [TIMEOUT,0,0][V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 79:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [TIMEOUT,0,0][V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 81:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = TIMEOUT
+ 82:	proc  1 (Orchestrator:1) orchestrator_v1.pml:77 (state 56)	[(((ev==TIMEOUT)&&(s<2)))]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 83:	proc  1 (Orchestrator:1) orchestrator_v1.pml:79 (state 57)	[((retries[s]<1))]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 83:	proc  1 (Orchestrator:1) orchestrator_v1.pml:79 (state 58)	[retries[s] = (retries[s]+1)]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):retries[0] = 1
+		Orchestrator(1):retries[1] = 0
+ 84:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 59)	[(1)]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 85:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 60)	[(1)]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 86:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 61)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+ 87:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 62)	[armed[s] = 1]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+ 87:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 63)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+ 89:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+ 90:	proc  6 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): [V_OK,1,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 91:	proc  6 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [V_OK,1,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 92:	proc  6 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [V_OK,1,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 94:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_OK,1,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 96:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 1
+		Orchestrator(1):ev = V_OK
+ 97:	proc  1 (Orchestrator:1) orchestrator_v1.pml:68 (state 35)	[((ev==V_OK))]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 97:	proc  1 (Orchestrator:1) orchestrator_v1.pml:69 (state 36)	[accepted = (accepted+1)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):accepted = 1
+ 98:	proc  1 (Orchestrator:1) orchestrator_v1.pml:72 (state 44)	[else]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+ 99:	proc  1 (Orchestrator:1) orchestrator_v1.pml:72 (state 45)	[(1)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+101:	proc  3 (Validator:1) common.pml:135 (state 5)	[inbox!V_BAD,s,a]
+		queue 2 (inbox): [RESULT,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+103:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+105:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = RESULT
+106:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+106:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+106:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+107:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+108:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+109:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 0
+111:	proc  3 (Validator:1) common.pml:135 (state 5)	[inbox!V_BAD,s,a]
+		queue 2 (inbox): [V_BAD,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+113:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [V_BAD,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+115:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_BAD,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+117:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+118:	proc  1 (Orchestrator:1) orchestrator_v1.pml:74 (state 48)	[((ev==V_BAD))]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+118:	proc  1 (Orchestrator:1) orchestrator_v1.pml:75 (state 49)	[in_hand[s] = 0]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		in_hand[0] = 0
+		in_hand[1] = 1
+119:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 50)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+120:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 51)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+121:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 52)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+122:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 53)	[armed[s] = 1]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+122:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 54)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+124:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+125:	proc  6 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+126:	proc  6 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [V_BAD,0,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+127:	proc  6 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [V_BAD,0,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+129:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_BAD,0,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+131:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+132:	proc  1 (Orchestrator:1) orchestrator_v1.pml:74 (state 48)	[((ev==V_BAD))]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+132:	proc  1 (Orchestrator:1) orchestrator_v1.pml:75 (state 49)	[in_hand[s] = 0]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+133:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 50)	[(1)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+134:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 51)	[(1)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+135:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 52)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+136:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 53)	[armed[s] = 1]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+136:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 54)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+138:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+139:	proc  6 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+140:	proc  6 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [RESULT,0,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+141:	proc  6 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [RESULT,0,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+143:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,0,0][RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+145:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = RESULT
+146:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+146:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+146:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+		in_hand[0] = 1
+		in_hand[1] = 1
+147:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+148:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+149:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 0
+151:	proc  3 (Validator:1) common.pml:135 (state 5)	[inbox!V_BAD,s,a]
+		queue 2 (inbox): [RESULT,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+153:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [RESULT,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+155:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+157:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = RESULT
+158:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+158:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+158:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+159:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+160:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+161:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 0
+163:	proc  3 (Validator:1) common.pml:135 (state 5)	[inbox!V_BAD,s,a]
+		queue 2 (inbox): [V_BAD,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+165:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [V_BAD,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+167:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_BAD,0,0][V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+169:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+170:	proc  1 (Orchestrator:1) orchestrator_v1.pml:74 (state 48)	[((ev==V_BAD))]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+170:	proc  1 (Orchestrator:1) orchestrator_v1.pml:75 (state 49)	[in_hand[s] = 0]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		in_hand[0] = 0
+		in_hand[1] = 1
+171:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 50)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+172:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 51)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+173:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 52)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+174:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 53)	[armed[s] = 1]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+174:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 54)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+176:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+177:	proc  6 (Researcher:1) common.pml:120 (state 4)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+178:	proc  6 (Researcher:1) common.pml:120 (state 5)	[(1)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+180:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+182:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+183:	proc  1 (Orchestrator:1) orchestrator_v1.pml:74 (state 48)	[((ev==V_BAD))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+183:	proc  1 (Orchestrator:1) orchestrator_v1.pml:75 (state 49)	[in_hand[s] = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+184:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 50)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+185:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 51)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+186:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 52)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+187:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 53)	[armed[s] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+187:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 54)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+189:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+190:	proc  6 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+191:	proc  6 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+192:	proc  6 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+194:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+196:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = RESULT
+197:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+197:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+197:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+		in_hand[0] = 1
+		in_hand[1] = 1
+198:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+199:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+200:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 0
+202:	proc  3 (Validator:1) common.pml:135 (state 5)	[inbox!V_BAD,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+204:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+206:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+208:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+209:	proc  1 (Orchestrator:1) orchestrator_v1.pml:74 (state 48)	[((ev==V_BAD))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+209:	proc  1 (Orchestrator:1) orchestrator_v1.pml:75 (state 49)	[in_hand[s] = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		in_hand[0] = 0
+		in_hand[1] = 1
+210:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 50)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+211:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 51)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+212:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 52)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+213:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 53)	[armed[s] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+213:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 54)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+      <<<<<START OF CYCLE>>>>>
+215:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+216:	proc  6 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+217:	proc  6 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+218:	proc  6 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+220:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+222:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = RESULT
+223:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+223:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+223:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+		in_hand[0] = 1
+		in_hand[1] = 1
+224:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+225:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+226:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 0
+228:	proc  3 (Validator:1) common.pml:135 (state 5)	[inbox!V_BAD,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+230:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+232:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+234:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+235:	proc  1 (Orchestrator:1) orchestrator_v1.pml:74 (state 48)	[((ev==V_BAD))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+235:	proc  1 (Orchestrator:1) orchestrator_v1.pml:75 (state 49)	[in_hand[s] = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		in_hand[0] = 0
+		in_hand[1] = 1
+236:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 50)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+237:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 51)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+238:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 52)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+239:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 53)	[armed[s] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+239:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 54)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+241:	proc  6 (Researcher:1) common.pml:117 (state 1)	[rq[id]?REQ,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Researcher(6):a = 0
+242:	proc  6 (Researcher:1) common.pml:119 (state 2)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+243:	proc  6 (Researcher:1) common.pml:119 (state 3)	[inbox!RESULT,id,a]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+244:	proc  6 (Researcher:1) common.pml:121 (state 7)	[.(goto)]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+246:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [RESULT,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+248:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = RESULT
+249:	proc  1 (Orchestrator:1) orchestrator_v1.pml:63 (state 30)	[((ev==RESULT))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+249:	proc  1 (Orchestrator:1) orchestrator_v1.pml:64 (state 31)	[armed[s] = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+249:	proc  1 (Orchestrator:1) orchestrator_v1.pml:65 (state 32)	[in_hand[s] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+		in_hand[0] = 1
+		in_hand[1] = 1
+250:	proc  1 (Orchestrator:1) orchestrator_v1.pml:66 (state 33)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+251:	proc  1 (Orchestrator:1) orchestrator_v1.pml:67 (state 34)	[vq!VREQ,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+252:	proc  3 (Validator:1) common.pml:132 (state 1)	[vq?VREQ,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Validator(3):a = 0
+		Validator(3):s = 0
+254:	proc  3 (Validator:1) common.pml:135 (state 5)	[inbox!V_BAD,s,a]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+256:	proc  1 (Orchestrator:1) orchestrator_v1.pml:90 (state 86)	[.(goto)]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+258:	proc  1 (Orchestrator:1) orchestrator_v1.pml:51 (state 4)	[else]
+		queue 2 (inbox): [V_BAD,0,0]
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+260:	proc  1 (Orchestrator:1) orchestrator_v1.pml:53 (state 5)	[inbox?ev,s,a]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+261:	proc  1 (Orchestrator:1) orchestrator_v1.pml:74 (state 48)	[((ev==V_BAD))]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+261:	proc  1 (Orchestrator:1) orchestrator_v1.pml:75 (state 49)	[in_hand[s] = 0]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+		in_hand[0] = 0
+		in_hand[1] = 1
+262:	proc  1 (Orchestrator:1) orchestrator_v1.pml:29 (state 50)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+263:	proc  1 (Orchestrator:1) orchestrator_v1.pml:30 (state 51)	[(1)]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): 
+		queue 4 (rq[1]): 
+264:	proc  1 (Orchestrator:1) orchestrator_v1.pml:31 (state 52)	[rq[s]!REQ,cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+265:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 53)	[armed[s] = 1]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+265:	proc  1 (Orchestrator:1) orchestrator_v1.pml:32 (state 54)	[tatt[s] = cur_att[s]]
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+spin: trail ends after 265 steps
+#processes: 8
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		queue 3 (rq[0]): [REQ,0]
+		queue 4 (rq[1]): 
+		phase = 1
+		armed[0] = 1
+		armed[1] = 0
+		armed[2] = 0
+		tatt[0] = 0
+		tatt[1] = 0
+		tatt[2] = 0
+		cur_att[0] = 0
+		cur_att[1] = 0
+		in_hand[0] = 0
+		in_hand[1] = 1
+		acc_att[0] = 0
+		acc_att[1] = 0
+		side_effects = 0
+265:	proc  7 (Researcher:1) common.pml:116 (state 9) <valid end state>
+		Researcher(7):a = 0
+		Researcher(7):id = 1
+265:	proc  6 (Researcher:1) common.pml:116 (state 9) <valid end state>
+		Researcher(6):a = 0
+		Researcher(6):id = 0
+265:	proc  5 (Clock:1) common.pml:168 (state 13) <valid end state>
+265:	proc  4 (Tool:1) common.pml:146 (state 21) <valid end state>
+		Tool(4):last_key = 0
+		Tool(4):key = 0
+265:	proc  3 (Validator:1) common.pml:131 (state 8) <valid end state>
+		Validator(3):a = 0
+		Validator(3):s = 0
+265:	proc  2 (Planner:1) common.pml:101 (state 7) <valid end state>
+265:	proc  1 (Orchestrator:1) orchestrator_v1.pml:49 (state 88)
+		Orchestrator(1):plan_retries = 0
+		Orchestrator(1):pub_retries = 0
+		Orchestrator(1):retries[0] = 1
+		Orchestrator(1):retries[1] = 0
+		Orchestrator(1):accepted = 1
+		Orchestrator(1):i = 2
+		Orchestrator(1):a = 0
+		Orchestrator(1):s = 0
+		Orchestrator(1):ev = V_BAD
+265:	proc  0 (:init::1) orchestrator_v1.pml:104 (state 16) <valid end state>
+		:init:(0):i = 2
+8 processes created

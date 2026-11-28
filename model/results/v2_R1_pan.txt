@@ -1,0 +1,72 @@
+pan: ltl formula R1
+pan:1: assertion violated  !( !((phase!=3))) (at depth 129)
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 130
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 128
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 124
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 121
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 112
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 109
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 103
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 100
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 100
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (R1)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	- (not selected)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 168 byte, depth reached 129, errors: 9
+    37705 states, stored
+   106545 states, matched
+   144250 transitions (= stored+matched)
+   181452 atomic steps
+hash conflicts:       250 (resolved)
+
+Stats on memory usage (in Megabytes):
+    6.760	equivalent memory usage for states (stored*(State-vector + overhead))
+   58.553	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.006	memory used for DFS stack (-m100)
+  186.484	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v2.pml:115, state 119, "-end-"
+	(1 of 119 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim R1
+	_spin_nvr.tmp:33, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.086 seconds
+pan: rate 438430.23 states/second
+warning: never claim + accept labels requires -a flag to fully verify

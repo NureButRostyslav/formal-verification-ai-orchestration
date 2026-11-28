@@ -1,0 +1,30 @@
+pan:1: non-progress cycle (at depth 213)
+pan: wrote orchestrator_v1.pml.trail
+
+(Spin Version 6.5.3 -- 3 November 2026)
+Warning: Search not completed
+
+Full statespace search for:
+	never claim         	+ (:np_:)
+	assertion violations	- (disabled by -A flag)
+	non-progress cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 152 byte, depth reached 277, errors: 1
+     2979 states, stored (41017 visited)
+    92910 states, matched
+   133927 transitions (= visited+matched)
+   183648 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.489	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.559	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  181.894	total actual memory usage
+
+
+
+pan: elapsed time 0.059 seconds
+pan: rate 695203.39 states/second

@@ -1,0 +1,59 @@
+proc 0 = :init:
+ltl S4: [] ((side_effects<=1))
+ltl C1: [] ((! ((phase==3))) || ((side_effects==1)))
+ltl L1: <> (((phase==3)) || ((phase==4)))
+ltl R1: [] ((phase!=3))
+ltl R2: [] ((phase!=4))
+ltl X1: [] ((! ((phase==4))) || ((side_effects==0)))
+starting claim 11
+Never claim moves to line 38	[(1)]
+proc 1 = Orchestrator
+proc 2 = Planner
+proc 3 = Validator
+proc 4 = Tool
+proc 5 = Clock
+proc 6 = Researcher
+proc 7 = Researcher
+q\p   0   1   2   3   4   5   6   7
+  1   .   plan_q!PLAN_REQ
+  1   .   .   plan_q?PLAN_REQ
+  2   .   .   inbox!PLAN_BAD,0,0
+  2   .   inbox?PLAN_BAD,0,0
+  1   .   plan_q!PLAN_REQ
+  1   .   .   plan_q?PLAN_REQ
+  2   .   .   inbox!PLAN_BAD,0,0
+  2   .   inbox?PLAN_BAD,0,0
+spin: _spin_nvr.tmp:37, Error: assertion violated
+spin: text of failed assertion: assert(!(!((phase!=4))))
+Never claim moves to line 37	[assert(!(!((phase!=4))))]
+spin: trail ends after 39 steps
+-------------
+final state:
+-------------
+#processes: 8
+		queue 2 (inbox): 
+		queue 1 (plan_q): 
+		phase = 4
+		armed[0] = 0
+		armed[1] = 0
+		armed[2] = 0
+		tatt[0] = 0
+		tatt[1] = 0
+		tatt[2] = 0
+		cur_att[0] = 0
+		cur_att[1] = 0
+		in_hand[0] = 0
+		in_hand[1] = 0
+		acc_att[0] = 0
+		acc_att[1] = 0
+		side_effects = 0
+ 39:	proc  7 (Researcher:1) common.pml:116 (state 9) <valid end state>
+ 39:	proc  6 (Researcher:1) common.pml:116 (state 9) <valid end state>
+ 39:	proc  5 (Clock:1) common.pml:168 (state 13) <valid end state>
+ 39:	proc  4 (Tool:1) common.pml:146 (state 21) <valid end state>
+ 39:	proc  3 (Validator:1) common.pml:131 (state 8) <valid end state>
+ 39:	proc  2 (Planner:1) common.pml:101 (state 7) <valid end state>
+ 39:	proc  1 (Orchestrator:1) orchestrator_v2.pml:62 (state 112)
+ 39:	proc  0 (:init::1) orchestrator_v2.pml:123 (state 16) <valid end state>
+ 39:	proc  - (R2:1) _spin_nvr.tmp:36 (state 6)
+8 processes created

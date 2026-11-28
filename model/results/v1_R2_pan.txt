@@ -1,0 +1,135 @@
+pan: ltl formula R2
+pan:1: assertion violated  !( !((phase!=4))) (at depth 123)
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 124
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 123
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 112
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 111
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 109
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 108
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 108
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 107
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 105
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 105
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 97
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 96
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 93
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 90
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 89
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 87
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 86
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 85
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 83
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 83
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 82
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 82
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 81
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 79
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 79
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 79
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 76
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 75
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 72
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 72
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 71
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 68
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 68
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 68
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 68
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 67
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 64
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 64
+pan: wrote orchestrator_v1.pml.trail
+pan: reducing search depth to 42
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (R2)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	- (not selected)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 160 byte, depth reached 123, errors: 39
+     1915 states, stored
+     3360 states, matched
+     5275 transitions (= stored+matched)
+     6743 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.329	equivalent memory usage for states (stored*(State-vector + overhead))
+   53.865	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.002	memory used for DFS stack (-m42)
+  181.797	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v1.pml:85, state 79, "phase = 4"
+	orchestrator_v1.pml:88, state 84, "phase = 3"
+	orchestrator_v1.pml:94, state 92, "inbox?ev,s,a"
+	orchestrator_v1.pml:96, state 95, "-end-"
+	(4 of 95 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim R2
+	_spin_nvr.tmp:42, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.088 seconds
+pan: rate 21761.364 states/second
+warning: never claim + accept labels requires -a flag to fully verify

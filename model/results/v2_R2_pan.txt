@@ -1,0 +1,178 @@
+pan: ltl formula R2
+pan:1: assertion violated  !( !((phase!=4))) (at depth 132)
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 133
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 133
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 130
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 126
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 123
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 119
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 115
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 114
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 114
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 113
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 112
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 112
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 112
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 112
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 110
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 110
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 108
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 108
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 106
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 106
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 104
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 104
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 102
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 100
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 99
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 99
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 97
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 97
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 95
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 95
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 93
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 91
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 90
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 89
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 86
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 84
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 80
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 80
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 78
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 78
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 76
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 76
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 74
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 72
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 71
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 70
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 68
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 68
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 65
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 65
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 65
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 64
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 61
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 61
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 61
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 61
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 61
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 61
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 60
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 57
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 57
+pan: wrote orchestrator_v2.pml.trail
+pan: reducing search depth to 39
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (R2)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	- (not selected)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 168 byte, depth reached 138, errors: 62
+     2678 states, stored
+     5523 states, matched
+     8201 transitions (= stored+matched)
+     9547 atomic steps
+hash conflicts:        10 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.480	equivalent memory usage for states (stored*(State-vector + overhead))
+   53.960	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.002	memory used for DFS stack (-m39)
+  181.894	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v2.pml:115, state 119, "-end-"
+	(1 of 119 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim R2
+	_spin_nvr.tmp:42, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.115 seconds
+pan: rate 23286.957 states/second
+warning: never claim + accept labels requires -a flag to fully verify

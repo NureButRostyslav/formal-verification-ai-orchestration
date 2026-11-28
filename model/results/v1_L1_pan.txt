@@ -1,0 +1,31 @@
+pan: ltl formula L1
+pan:1: acceptance cycle (at depth 213)
+pan: wrote orchestrator_v1.pml.trail
+
+(Spin Version 6.5.3 -- 3 November 2026)
+Warning: Search not completed
+
+Full statespace search for:
+	never claim         	+ (L1)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 160 byte, depth reached 278, errors: 1
+     1819 states, stored (24023 visited)
+    41408 states, matched
+    65431 transitions (= visited+matched)
+   103820 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.312	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.461	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  181.797	total actual memory usage
+
+
+
+pan: elapsed time 0.035 seconds
+pan: rate 686371.43 states/second

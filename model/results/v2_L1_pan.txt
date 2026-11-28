@@ -1,0 +1,55 @@
+pan: ltl formula L1
+Depth=     227 States=    1e+06 Transitions=  3.1e+06 Memory=   191.562	t=     1.08 R=   9e+05
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (L1)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by -E flag)
+
+State-vector 168 byte, depth reached 227, errors: 0
+    96003 states, stored (1.32254e+06 visited)
+  2856124 states, matched
+  4178661 transitions (= visited+matched)
+  4887322 atomic steps
+hash conflicts:      6047 (resolved)
+
+Stats on memory usage (in Megabytes):
+   17.212	equivalent memory usage for states (stored*(State-vector + overhead))
+   13.449	actual memory usage for states (compression: 78.14%)
+         	state-vector as stored = 127 byte + 20 byte overhead
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  194.785	total actual memory usage
+
+
+unreached in proctype Planner
+	common.pml:108, state 10, "-end-"
+	(1 of 10 states)
+unreached in proctype Researcher
+	common.pml:123, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype Validator
+	common.pml:138, state 11, "-end-"
+	(1 of 11 states)
+unreached in proctype Tool
+	common.pml:161, state 24, "-end-"
+	(1 of 24 states)
+unreached in proctype Clock
+	common.pml:178, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype Orchestrator
+	orchestrator_v2.pml:113, state 116, "inbox?ev,s,a"
+	orchestrator_v2.pml:115, state 119, "-end-"
+	(2 of 119 states)
+unreached in init
+	(0 of 16 states)
+unreached in claim L1
+	_spin_nvr.tmp:24, state 6, "-end-"
+	(1 of 6 states)
+
+pan: elapsed time 1.45 seconds
+pan: rate 914617.57 states/second
